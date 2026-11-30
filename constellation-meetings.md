@@ -82,8 +82,17 @@ No room:
 
 Book straight away, with no approval step, and report afterwards. Running the command is the go-ahead for the bookings and the calendar tidy-up in step 5. (If you'd rather approve a plan first, add that step here.)
 
+**Run the browser work in a cheaper model's subagent** if screenshot-heavy clicking eats into your usage limits. The main session does steps 1–3 and 5 and never drives Chrome itself; it hands all of the day's bookings to one subagent call on a small model (I use Haiku). The subagent starts with no context, so the brief must carry everything:
+
+- The date and the grid URL.
+- One line per meeting: title, start, end, and the ordered list of rooms to try, each with its ID. The subagent picks the first free one, because only it can see the grid.
+- The click steps below and the Don'ts, copied in full, plus the instruction to load the browser tools first.
+- What to return: one line per meeting with the room booked and the times as they show on the grid afterwards, or what failed.
+
+If the report is unclear or a booking failed, send a second subagent call to re-check the grid and retry. Take over in the main session only after it has failed twice, and say so in the report.
+
 For each booking, in Chrome:
-1. Open the grid URL for the date. One floor is expanded by default; other floors need a click on the floor name.
+1. Open the grid URL for the date. Don't assume which floor is expanded when the grid opens: check, and click the floor name you need.
 2. Click the room's row at the start time. A "Create event" panel opens with the room filled in.
 3. Set Title to the calendar meeting's title, set the start and end times (the default is 30 minutes), leave "Mark as private" ticked, and Save.
 4. Confirm the new block appears in the room's row. If Robin refuses (room taken in the meantime, booking limit), fall back to the next room and say so in the report.
@@ -101,7 +110,7 @@ Never delete anything that isn't a Robin scheduler event, and never edit anythin
 
 ### 6. Verify and report
 
-Re-read the calendar and the Robin grid. Report one line per meeting: room booked, or why not (e.g. "no room: lunch for two"). Say which calls were judgment calls, such as a room booked for a meeting that might have been a lunch, and any meeting where no suitable room was free. Call out anything that failed part-way (room booked but calendar not tidied, or the reverse) so the user can fix it by hand.
+Re-read the calendar. For the Robin grid, rely on the subagent's after-booking check from step 4 if you used one; otherwise re-read the grid. Report one line per meeting: room booked, or why not (e.g. "no room: lunch for two"). Say which calls were judgment calls, such as a room booked for a meeting that might have been a lunch, and any meeting where no suitable room was free. Call out anything that failed part-way (room booked but calendar not tidied, or the reverse) so the user can fix it by hand.
 
 ## Don'ts
 
