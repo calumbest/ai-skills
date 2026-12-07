@@ -32,7 +32,11 @@ Each skill opens with a short note on what I use it for. They're written for my 
 
 ### `/memo` — [memo.md](memo.md)
 
-Drafts a memo or working doc in your voice, outline first. It asks who it's for and how heavy it should be, proposes an outline for you to cut, then drafts and iterates in a markdown file. It can also start from a short interview or a meeting transcript.
+Drafts a memo or working doc in your voice, outline first. It asks who it's for and how heavy it should be, proposes an outline for you to cut, then drafts and iterates in a markdown file, and fact-checks it with `/vet` before it goes into a Google Doc. It can also start from a short interview or a meeting transcript.
+
+### `/writing-style` — [writing-style.md](writing-style.md)
+
+A style pass on drafts written as you, and on anything Claude writes for you to read. It's built from the edits I kept making to Claude's drafts: say it plainly, cut what the reader doesn't need, do their thinking for them, and a final checklist of LLM habits to cut. The voice section and examples are mine, so swap in your own as you correct drafts.
 
 ### `/vet` — [vet.md](vet.md)
 
@@ -68,5 +72,5 @@ What it does:
 
 To install at user level:
 ```bash
-cp memo.md vet.md expenses.md editor.md constellation-meetings.md feedback.md ~/.claude/commands/
+cp memo.md writing-style.md vet.md expenses.md editor.md constellation-meetings.md feedback.md ~/.claude/commands/
 ```

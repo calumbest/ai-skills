@@ -26,6 +26,7 @@ This skill is about the *process* for getting from idea to finished memo, usuall
 - **Push asides into footnotes** to keep the main line clean.
 - **Match the ask to how far the thinking got.** If the source reached decisions, state them plainly. If it only reached leanings, describe where things landed and close with one feedback ask ("I'd appreciate your reactions before I start on X"), not a numbered list of decisions for the reader to adjudicate. A decision list signals the thinking is further along than it is.
 - **One author.** The memo is in the user's "I", even when it summarizes a two-person conversation. Credit the other person's distinct points by name ("Sam suggested two criteria…") and keep "we" for genuinely joint views. Address a known reader as "you".
+- **Vet before it becomes a Google Doc.** A memo drawn from sources gets a fact-checking pass in markdown, unasked, before it moves anywhere others will read it (step 5a).
 - **List any sensitive cuts.** If you omit or soften anything (personnel matters, need-to-know material, pointed criticism), say exactly what and why alongside the draft, so nothing disappears silently. If the source is clearly sensitive, ask how to handle it in the step 1 questions.
 
 ## Steps
@@ -62,7 +63,7 @@ Lay out the sections with a one-line intent and rough depth for each. Explicitly
 
 ### 3. Load writing context
 
-Read the user's writing style guide if they have one. For broad research you can fan out subagents, but keep their output clearly separated from the user's voice until they've vetted it.
+Read the user's writing style guide if they have one (the `/writing-style` skill in this repo is one). For broad research you can fan out subagents, but keep their output clearly separated from the user's voice until they've vetted it.
 
 ### 4. Draft to the agreed outline
 
@@ -73,6 +74,10 @@ Write only what the outline approved. Lead with a self-contained summary. Footno
 ### 5. Iterate
 
 Update the file with the draft, reopen it, and expect concision edits. The user may edit the file directly: reread it before each round and keep their changes. Take the cuts and don't re-inflate.
+
+### 5a. Vet before the Google Doc
+
+When the memo has settled in markdown and draws on sources (meeting notes, transcripts, docs, Slack, research), run a vetting pass (the `/vet` skill in this repo) on the markdown file before offering to move it to a Google Doc. Don't wait to be asked. Apply clear fixes (misattributions, or numbers and claims the source doesn't support) in the file, then reopen it and list what the vet changed and anything it flagged but left for the user, so they see the changes before the doc exists. Skip it for a memo built purely from the user's own thinking with no sources to check.
 
 ### 6. Capture learnings
 
