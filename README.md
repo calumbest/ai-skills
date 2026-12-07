@@ -58,6 +58,10 @@ For people who work from Constellation. Books a room in Robin for each of the da
 
 Not a skill, but the script several of them lean on. It writes a markdown file into a Google Doc as real formatting: headings, nested lists, quotes, bold, italics, links, bordered tables, footnotes and links to headings. Run `python3 scripts/gdoc_insert_markdown.py DOC_ID FILE.md --at 1` on a blank Doc. Needs the `gws` CLI.
 
+### `unchecked_stop.py` — [hooks/unchecked_stop.py](hooks/unchecked_stop.py)
+
+Not a skill but a Stop hook. When Claude's reply says it hasn't checked something ("I haven't verified", "from memory", "worth double-checking"), the hook sends it back once to do the check, or to say in one line why it can't. Install instructions are at the top of the file.
+
 ### `/feedback` — [feedback.md](feedback.md)
 
 Processes feedback about a bad or wrong Claude output. Invoke it when Claude got something wrong and you want to prevent the mistake from recurring.
