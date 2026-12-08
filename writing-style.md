@@ -138,6 +138,20 @@ What changed: the team named in the greeting, the security reassurance and scopi
 
 Sources: [Mayer, research-based principles](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf); [Alley, assertion-evidence](https://writing.engr.psu.edu/research.html).
 
+### Cleaning up someone else's Claude-made doc or tool
+
+For when a colleague's memo, tracker or artifact reads very Claude-y. The final-pass list still applies; these are the extra moves for text you didn't write.
+
+- **Read all of it, including what's stored behind the page.** In a tool, that means every row's notes, labels and contact details, not just the view on screen.
+- **Cut provenance and process notes nobody acts on.** "(desk research by Claude, 24 Nov)", the same status caveat repeated on every row, "(per a forum post, not an official page)", "(role not stated on the site)". A caveat that applies to everything says nothing; state it once at the top if at all.
+- **Cut what the layout already shows.** Test each sentence against the whole screen, not just its paragraph: notes that repeat the row's Source field, a sentence restating the label under the name, a list of people who already appear as linked entries below.
+- **When a vague label and a precise sentence say the same thing, keep the precise version in the label.** "Likely, ~40%" plus "No match found; about 40% likely to have one" becomes "~40% chance of a match".
+- **Fragments become plain sentences, and parentheticals go into the sentence or go.** "Forecasting chip supply." becomes "Forecasts chip supply."
+- **Shorten imported records to what someone would act on.** One line per item, the month rather than the exact date, and no record-keeping notes ("The date is when the record was created in the system...").
+- **Leave anything a person typed alone**, even if it's rough: comments, next steps, their own notes.
+- **Let a field go blank** when everything in it repeated something else.
+- **Before writing to a shared tool**, show the full before-and-after list, re-read the live data right before applying in case someone edited it, and say the old text can't be restored.
+
 ## Working with the user on drafts
 
 - For memos and working docs, show a skeleton (headers plus a line each) and get a steer before writing the full thing (see `/memo`).
