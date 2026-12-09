@@ -604,7 +604,7 @@ def main():
     if result.returncode != 0:
         err = (result.stderr.strip() or result.stdout.strip())[:800]
         if result.returncode in (137, -9):
-            err += ("\n(SIGKILL with no output = SentinelOne killed Node — "
+            err += ("\n(SIGKILL with no output = endpoint security software likely killed Node — "
                     "check node is at /usr/local/bin/node; see SKILL.md)")
         sys.exit(f"batchUpdate failed: {err}")
     # Internal links first: they don't move any text, and their indices are only valid

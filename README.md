@@ -54,27 +54,20 @@ Edits a piece you wrote by leaving comments and tracked-change suggestions on it
 
 For people who work from Constellation. Books a room in Robin for each of the day's meetings (a call booth by default, a bigger room for group lunches), then deletes the duplicate calendar events Robin creates and notes the room in the real meeting's description. Needs Claude in Chrome logged in to Robin and Google Calendar access (the `gws` CLI or a connector); Slack search is optional.
 
-### `gdoc_insert_markdown.py` — [scripts/gdoc_insert_markdown.py](scripts/gdoc_insert_markdown.py)
+### `gws` (Google Workspace) — [gws/](gws/)
 
-Not a skill, but the script several of them lean on. It writes a markdown file into a Google Doc as real formatting: headings, nested lists, quotes, bold, italics, links, bordered tables, footnotes and links to headings. Run `python3 scripts/gdoc_insert_markdown.py DOC_ID FILE.md --at 1` on a blank Doc. Needs the `gws` CLI.
+Lets Claude Code read and write Google Docs, Sheets, Drive, Calendar and Gmail through Google's `gws` command-line tool. The skill teaches Claude the command syntax and the mistakes that otherwise fail quietly: a status line that breaks JSON parsing, Docs created the wrong way, text replacements that match nothing, tables dropped when reading a Doc. It also sets write rules: read right before editing and check every edit afterwards. Several skills above rely on it.
 
-### `unchecked_stop.py` — [hooks/unchecked_stop.py](hooks/unchecked_stop.py)
+It bundles two scripts:
 
-Not a skill but a Stop hook. When Claude's reply says it hasn't checked something ("I haven't verified", "from memory", "worth double-checking"), the hook sends it back once to do the check, or to say in one line why it can't. Install instructions are at the top of the file.
+- [`gws/scripts/gdoc_extract.py`](gws/scripts/gdoc_extract.py) turns a Doc into readable text and keeps its tabs, tables, links, footnotes and comments.
+- [`gws/scripts/gdoc_insert_markdown.py`](gws/scripts/gdoc_insert_markdown.py) writes a markdown file into a Doc as real formatting: headings, nested lists, quotes, bold, italics, links, bordered tables, footnotes and links to headings. Run `python3 ~/.claude/skills/gws/scripts/gdoc_insert_markdown.py DOC_ID FILE.md --at 1` on a blank Doc.
 
-### `/feedback` — [feedback.md](feedback.md)
+**Setup**
 
-Processes feedback about a bad or wrong Claude output. Invoke it when Claude got something wrong and you want to prevent the mistake from recurring.
+1. Install the CLI: `brew install googleworkspace-cli` (or `npm install -g @googleworkspace/cli`). See [googleworkspace/cli](https://github.com/googleworkspace/cli).
+2. Sign in: `gws auth login`. This needs an OAuth client from a Google Cloud project; if `gws` asks for one, run `gws auth setup` (needs the `gcloud` CLI) and follow its prompts, or ask your IT team whether your organization already has one.
+3. Check it works: `gws drive files list --params '{"pageSize":3}' 2>/dev/null`.
+4. Copy the [`gws/`](gws/) folder to `~/.claude/skills/gws/`. Claude picks it up in new sessions.
 
-What it does:
-- Reads the recent conversation to understand what went wrong
-- Diagnoses the root cause (memory gap, wrong instructions, skill gap, tool misuse, etc.)
-- Proposes ranked, concrete fixes (lessons or memory writes, CLAUDE.md edits, skill updates)
-- Implements only what you approve
-
-## Installing
-
-To install at user level:
-```bash
-cp memo.md writing-style.md vet.md expenses.md editor.md constellation-meetings.md feedback.md ~/.claude/commands/
-```
+Optional: the `gws` repo also ships per-service skills (`gws-docs`, `gws-sheets` and so on) with fuller command lists. Install those from [googleworkspace/cli](https://github.com/googleworkspace/cli) if you want them.
