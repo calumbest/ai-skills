@@ -24,6 +24,7 @@ Run in the morning on an office day. Books a room in [Robin](https://dashboard.r
 - Deleting that event from the user's calendar records them as "declined" on it, but **the Robin booking stays**. Robin then shows "You declined, 0 of 1 going".
 - Deleting a booking in Robin (trash icon in the booking's Event details panel, then confirm) removes its calendar event too. To swap rooms, book the new room first, then delete the old booking.
 - Robin shows "Check in starts 10 minutes before" on bookings. This skill ignores check-in.
+- The create panel can show a red "<name> cannot attend <date>" warning under the user's name. It doesn't block saving. Ignore it and leave it out of reports, and tell any booking subagent the same.
 - Navigation in Claude in Chrome can fail intermittently with "blocked by your organization's policy". Retry once or twice before giving up.
 
 ## Rooms
@@ -117,4 +118,4 @@ Re-read the calendar. For the Robin grid, rely on the subagent's after-booking c
 - Don't cancel or change a booking the user made themselves unless they ask.
 - Don't book for other people, add other people to a Robin booking, or message anyone.
 - Don't book more than one room for the same time slot.
-- Don't sign in for the user: if Robin shows a sign-in page, stop and ask them to log in.
+- Don't sign in for the user: if Robin shows a sign-in page, stop and ask them to log in. Don't use the email/password form or any test-credential flow. "Continue with Google" opens the Google sign-in in a pop-up window, which the Chrome tools can't reach, so the user has to do it themselves.

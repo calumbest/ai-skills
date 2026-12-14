@@ -162,11 +162,11 @@ Read the whole tab before every write (`gws sheets +read --spreadsheet ID --rang
    - Anything outside the policy's endorsed examples: say which principle it would rely on and let the user decide.
 4. **Dedupe.** Skip any expense whose Source message ID (or date + vendor + amount) is already in the registry, and say so.
 5. **Write straight away when the request is unambiguous; otherwise draft and confirm.**
-   - **No confirmation** when all of these hold: the user pointed clearly at one expense ("log this morning's Uber from my personal inbox"), exactly one record matches it, the user gave the reason it saved time, and it isn't already logged. Go to step 6 and report in one or two lines (date, vendor, amount, row link, anything still pending such as a charge summary).
-   - **Ask first, in one line, about only the open point** when: more than one record could be the one they mean, no reason was given, the expense is outside the endorsed examples, the amount can't be read, or the receipt shows a company card. An unusual amount or a charge-summary-only source is not a reason to ask; mention it in the report.
+   - **No confirmation** when all of these hold: the user pointed clearly at one expense ("log this morning's Uber from my personal inbox"), exactly one record matches it, the user gave the reason it saved time, and it isn't already logged. Go to step 6 and reply "Done", adding only anything the user needs to decide. Don't show the column table, the row, the link or pending follow-ups such as a charge summary.
+   - **Ask first, in one line, about only the open point** when: more than one record could be the one they mean, no reason was given, the expense is outside the endorsed examples, the amount can't be read, or the receipt shows a company card. An unusual amount or a charge-summary-only source is not a reason to ask or to mention.
    - Several expenses at once, or ones found by a sweep rather than named by the user: show them as a short list and wait for a yes.
-6. **Write** with `values update` on the first empty row (values as JSON; descriptions contain commas). Re-read and report the row number and the sheet link.
-7. **Mark the source email done** in Superhuman once its row is confirmed written (`update_thread`, `mark_done: true`). Only threads whose expense was logged in this run. A thread logged from a charge summary is marked done too: the final receipt lands in the same thread and brings it back, and the submit re-check marks it done again after updating the row. Say in the report which threads were marked done.
+6. **Write** with `values update` on the first empty row (values as JSON; descriptions contain commas). Re-read to confirm it landed.
+7. **Mark the source email done** in Superhuman once its row is confirmed written (`update_thread`, `mark_done: true`). Only threads whose expense was logged in this run. A thread logged from a charge summary is marked done too: the final receipt lands in the same thread and brings it back, and the submit re-check marks it done again after updating the row.
 
 ## Mode: `productivity submit [month]`
 
