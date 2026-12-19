@@ -71,3 +71,7 @@ It bundles two scripts:
 4. Copy the [`gws/`](gws/) folder to `~/.claude/skills/gws/`. Claude picks it up in new sessions.
 
 Optional: the `gws` repo also ships per-service skills (`gws-docs`, `gws-sheets` and so on) with fuller command lists. Install those from [googleworkspace/cli](https://github.com/googleworkspace/cli) if you want them.
+
+### Claude Code setup in a repo — [claude-setup/](claude-setup/)
+
+Two small scripts that keep your user-level Claude Code setup (global `CLAUDE.md`, commands, skills, hooks, settings, and optional macOS launch agents) in a git repo and link it into `~/.claude/`. You get a backup and version history, and a new laptop is one `./install.sh` away. See its [README](claude-setup/README.md).
